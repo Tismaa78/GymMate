@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Atelier 05 : Réserver l'écriture au propriétaire du chemin,
+    // limiter aux JPEG/PNG de moins de 3 Mio.
+    match /avatars/{uid}/photo {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+                   && request.auth.uid == uid
+                   && request.resource.size <= 3 * 1024 * 1024
+                   && (request.resource.contentType == 'image/jpeg'
+                       || request.resource.contentType == 'image/png');
+    }
+  }
+}
+

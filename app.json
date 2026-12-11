@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "mon-premier-projet",
+    "slug": "mon-premier-projet",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "monpremierprojet",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/expo.icon"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "GymMate utilise votre position pour classer les salles de sport par proximité.",
+          "locationWhenInUsePermission": "GymMate utilise votre position pour trouver la salle de sport la plus proche."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "GymMate accède à votre galerie pour choisir votre photo de profil sportif.",
+          "cameraPermission": "GymMate utilise votre caméra pour prendre votre photo de profil sportif."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#208AEF",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 76
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
